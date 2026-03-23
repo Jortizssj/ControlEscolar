@@ -1,0 +1,16 @@
+﻿@model ControlEscolar.Models.Alumno
+
+<h2>Eliminar Alumno</h2>
+
+<p>¿Seguro que deseas eliminar este alumno?</p>
+
+<p>
+    <strong>@Model.nombre @Model.apellido_paterno</strong>
+</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="id_alumno" />
+
+    <button type="submit">Eliminar</button>
+    <a asp-action="Index">Cancelar</a>
+</form>

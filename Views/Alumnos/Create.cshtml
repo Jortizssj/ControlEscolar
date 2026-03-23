@@ -1,0 +1,13 @@
+﻿@model ControlEscolar.Models.Alumno
+
+<h2>Nuevo Alumno</h2>
+
+<form asp-action="Create" method="post">
+    <input asp-for="nombre" placeholder="Nombre" />
+    <input asp-for="apellido_paterno" placeholder="Apellido Paterno" />
+    <input asp-for="apellido_materno" placeholder="Apellido Materno" />
+    <input asp-for="fecha_nacimiento" type="date" />
+    <input asp-for="email" placeholder="Email" />
+    
+    <button type="submit">Guardar</button>
+</form>

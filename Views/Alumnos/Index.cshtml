@@ -1,0 +1,25 @@
+﻿@model List<ControlEscolar.Models.Alumno>
+
+<h2>Lista de Alumnos</h2>
+
+<a asp-action="Create">Nuevo Alumno</a>
+
+<table border="1">
+    <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.nombre @item.apellido_paterno</td>
+            <td>@item.email</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.id_alumno">Editar</a>
+                <a asp-action="Delete" asp-route-id="@item.id_alumno">Eliminar</a>
+            </td>
+        </tr>
+    }
+</table>

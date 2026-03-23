@@ -1,0 +1,47 @@
+﻿@@model ControlEscolar.Models.Alumno
+
+<h2>Editar Alumno</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="id_alumno" />
+
+    <div>
+        <label>Nombre</label>
+        <input asp-for="nombre" />
+    </div>
+
+    <div>
+        <label>Apellido Paterno</label>
+        <input asp-for="apellido_paterno" />
+    </div>
+
+    <div>
+        <label>Apellido Materno</label>
+        <input asp-for="apellido_materno" />
+    </div>
+
+    <div>
+        <label>Fecha Nacimiento</label>
+        <input asp-for="fecha_nacimiento" type="date" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="email" />
+    </div>
+
+    <div>
+        <label>Dirección</label>
+        <input asp-for="direccion" />
+    </div>
+
+    <div>
+        <label>Teléfono</label>
+        <input asp-for="telefono" />
+    </div>
+
+    <button type="submit">Actualizar</button>
+    <a asp-action="Index">Cancelar</a>
+
+</form>
