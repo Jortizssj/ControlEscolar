@@ -1,0 +1,48 @@
+﻿@model List<ControlEscolar.Models.Materia>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Lista de Materias</h2>
+
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">
+            Inicio
+        </a>
+    </div>
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        + Nueva Materia
+    </a>
+
+    <table class="table table-bordered table-striped shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre</th>
+                <th>Créditos</th>
+                <th style="width: 180px;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.nombre_materia</td>
+                    <td>@item.creditos</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.id_materia"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@item.id_materia"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

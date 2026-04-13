@@ -1,5 +1,35 @@
-﻿<h2>Bienvenido Administrador</h2>
+﻿<div class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
 
-<a asp-controller="Alumnos" asp-action="Index">Gestionar Alumnos</a>
+    <div class="card shadow p-5 text-center" style="width: 400px; border-radius: 15px;">
 
-<a asp-controller="Account" asp-action="Logout">Cerrar Sesión</a>
+        <h2 class="mb-4">Bienvenido Administrador</h2>
+
+        <div class="d-grid gap-3">
+
+            <a asp-controller="Alumnos" asp-action="Index" class="btn btn-primary">
+                Gestionar Alumnos
+            </a>
+
+            <a asp-controller="Docentes" asp-action="Index" class="btn btn-success">
+                Gestionar Docentes
+            </a>
+
+            <a asp-controller="Materias" asp-action="Index" class="btn btn-warning text-white">
+                Gestionar Materias
+            </a>
+
+            <a asp-controller="Grupos" asp-action="Index" class="btn btn-info text-white">
+                Gestionar Grupos
+            </a>
+
+            <hr />
+
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-danger">
+                Cerrar Sesión
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,40 @@
+﻿@model List<dynamic>
+<a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">
+    Inicio
+</a>
+
+<div class="container mt-4">
+        
+    <h2 class="mb-4">Lista</h2>
+
+    <a asp-action="Create" class="btn btn-success mb-3">+ Nuevo</a>
+
+    <table class="table table-bordered table-striped shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Grupo</th>
+                <th>Materia</th>
+                <th>Docente</th>
+                <th>Ciclo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.grupo</td>
+                    <td>@item.materia</td>
+                    <td>@item.docente</td>
+                    <td>@item.ciclo</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-warning btn-sm">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

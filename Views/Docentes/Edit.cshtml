@@ -1,0 +1,50 @@
+﻿@model ControlEscolar.Models.Docente
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Editar Docente</h2>
+
+    <form asp-action="Edit" method="post" class="card p-4 shadow">
+
+        <input type="hidden" asp-for="id_docente" />
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input asp-for="nombre" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Apellido Paterno</label>
+            <input asp-for="apellido_paterno" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Apellido Materno</label>
+            <input asp-for="apellido_materno" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input asp-for="telefono" class="form-control" />
+        </div>
+
+        <div class="d-flex justify-content-between">
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-warning">
+                Actualizar
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

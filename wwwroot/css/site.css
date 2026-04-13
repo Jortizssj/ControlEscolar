@@ -20,3 +20,15 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+body {
+    background-color: #f5f6fa;
+}
+
+h2 {
+    font-weight: bold;
+}
+
+body {
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+}

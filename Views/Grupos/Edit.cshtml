@@ -1,0 +1,63 @@
+﻿@model ControlEscolar.Models.Grupo
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Editar Grupo</h2>
+
+    <form asp-action="Edit" method="post" class="card p-4 shadow">
+
+        <input type="hidden" asp-for="id_grupo" />
+
+        <div class="mb-3">
+            <label class="form-label">Nombre del grupo</label>
+            <input asp-for="nombre_grupo" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Materia</label>
+            <select asp-for="id_materia_fk" class="form-select">
+                @foreach (var m in ViewBag.Materias)
+                {
+                    <option value="@m.id" selected="@(m.id == Model.id_materia_fk)">
+                        @m.nombre
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Docente</label>
+            <select asp-for="id_docente_fk" class="form-select">
+                @foreach (var d in ViewBag.Docentes)
+                {
+                    <option value="@d.id" selected="@(d.id == Model.id_docente_fk)">
+                        @d.nombre
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ciclo</label>
+            <select asp-for="id_ciclo_fk" class="form-select">
+                @foreach (var c in ViewBag.Ciclos)
+                {
+                    <option value="@c.id" selected="@(c.id == Model.id_ciclo_fk)">
+                        @c.nombre
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-controller="Grupos" asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+            <button type="submit" class="btn btn-warning">
+                Actualizar
+            </button>
+        </div>
+
+    </form>
+</div>

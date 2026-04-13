@@ -1,0 +1,33 @@
+﻿@model ControlEscolar.Models.Grupo
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-danger mb-3">Eliminar Grupo</h2>
+
+        <p class="fs-5">
+            ¿Seguro que deseas eliminar el grupo
+            <strong>@Model.nombre_grupo</strong>?
+        </p>
+
+        <form asp-action="DeleteConfirmed" method="post">
+
+            <input type="hidden" asp-for="id_grupo" />
+
+            <div class="d-flex justify-content-between mt-4">
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
