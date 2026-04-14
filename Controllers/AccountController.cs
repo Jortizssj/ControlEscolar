@@ -1,8 +1,6 @@
 ﻿using ControlEscolar.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
-using MySql.Data.MySqlClient; 
-using System.Data;
+using MySql.Data.MySqlClient;
 
 namespace ControlEscolar.Controllers
 {
@@ -40,10 +38,10 @@ namespace ControlEscolar.Controllers
             {
                 conn.Open();
 
-                string query = @"SELECT u.id_usuario, r.nombre_rol 
-                         FROM Usuarios u
-                         INNER JOIN Roles r ON u.id_rol_fk = r.id_rol
-                         WHERE u.username = @username AND u.password = @password";
+                string query = @"SELECT u.id_usuario, r.nombre_rol, u.id_persona_fk
+                                 FROM Usuarios u
+                                 INNER JOIN Roles r ON u.id_rol_fk = r.id_rol
+                                 WHERE u.username = @username AND u.password = @password";
 
                 MySqlCommand cmd = new MySqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@username", model.Username);
@@ -56,6 +54,7 @@ namespace ControlEscolar.Controllers
                     string rol = reader["nombre_rol"].ToString();
 
                     HttpContext.Session.SetString("Rol", rol);
+                    HttpContext.Session.SetString("IdPersona", reader["id_persona_fk"].ToString());
 
                     if (rol == "Administrador")
                         return RedirectToAction("Index", "Admin");

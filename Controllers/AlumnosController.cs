@@ -43,7 +43,6 @@ namespace ControlEscolar.Controllers
                         nombre = reader["nombre"].ToString(),
                         apellido_paterno = reader["apellido_paterno"].ToString(),
                         apellido_materno = reader["apellido_materno"].ToString(),
-                        fecha_nacimiento = Convert.ToDateTime(reader["fecha_nacimiento"]),
                         email = reader["email"].ToString(),
                         direccion = reader["direccion"].ToString(),
                         telefono = reader["telefono"].ToString()
@@ -169,7 +168,6 @@ namespace ControlEscolar.Controllers
                     alumno.nombre = reader["nombre"].ToString();
                     alumno.apellido_paterno = reader["apellido_paterno"].ToString();
                     alumno.apellido_materno = reader["apellido_materno"].ToString();
-                    alumno.fecha_nacimiento = Convert.ToDateTime(reader["fecha_nacimiento"]);
                     alumno.email = reader["email"].ToString();
                     alumno.direccion = reader["direccion"].ToString();
                     alumno.telefono = reader["telefono"].ToString();
@@ -195,7 +193,6 @@ namespace ControlEscolar.Controllers
                         nombre = @nombre,
                         apellido_paterno = @ap,
                         apellido_materno = @am,
-                        fecha_nacimiento = @fecha,
                         email = @email,
                         direccion = @direccion,
                         telefono = @telefono
@@ -207,7 +204,6 @@ namespace ControlEscolar.Controllers
                 cmd.Parameters.AddWithValue("@nombre", alumno.nombre);
                 cmd.Parameters.AddWithValue("@ap", alumno.apellido_paterno);
                 cmd.Parameters.AddWithValue("@am", alumno.apellido_materno);
-                cmd.Parameters.AddWithValue("@fecha", alumno.fecha_nacimiento);
                 cmd.Parameters.AddWithValue("@email", alumno.email);
                 cmd.Parameters.AddWithValue("@direccion", alumno.direccion);
                 cmd.Parameters.AddWithValue("@telefono", alumno.telefono);
@@ -216,6 +212,35 @@ namespace ControlEscolar.Controllers
             }
 
             return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public JsonResult DeleteAjax([FromBody] DeleteRequest req)
+        {
+            try
+            {
+                int id = req.id;
+
+                string cs = _configuration.GetConnectionString("DefaultConnection");
+
+                using (MySqlConnection conn = new MySqlConnection(cs))
+                {
+                    conn.Open();
+
+                    string query = "DELETE FROM Alumnos WHERE id_alumno = @id";
+
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@id", id);
+
+                    int filas = cmd.ExecuteNonQuery();
+
+                    return Json(new { success = filas > 0 });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, error = ex.Message });
+            }
         }
     }
 }

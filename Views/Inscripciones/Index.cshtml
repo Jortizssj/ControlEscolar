@@ -1,0 +1,45 @@
+﻿@model List<ControlEscolar.Models.Inscripcion>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Inscripciones</h2>
+
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">
+             Inicio
+        </a>
+    </div>
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        + Nueva Inscripción
+    </a>
+
+    <table class="table table-bordered table-striped shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Alumno</th>
+                <th>Grupo</th>
+                <th>Fecha</th>
+                <th style="width: 120px;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.nombre_alumno</td>
+                    <td>@item.nombre_grupo</td>
+                    <td>@item.fecha_inscripcion.ToShortDateString()</td>
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@item.id_inscripcion"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

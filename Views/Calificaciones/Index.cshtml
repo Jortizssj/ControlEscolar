@@ -1,0 +1,40 @@
+﻿@model List<ControlEscolar.Models.Calificacion>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Calificaciones</h2>
+
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary">
+             Inicio
+        </a>
+    </div>
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        + Nueva Calificación
+    </a>
+
+    <table class="table table-bordered table-striped shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Alumno</th>
+                <th>Grupo</th>
+                <th>Calificación</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.nombre_alumno</td>
+                    <td>@item.nombre_grupo</td>
+                    <td>@item.calificacion</td>
+                    <td>@item.fecha_registro.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,28 @@
+﻿@model List<ControlEscolar.Models.Inscripcion>
+
+<div class="container mt-4">
+
+    <h2>Mis Inscripciones</h2>
+
+    <a asp-action="Index" class="btn btn-secondary mb-3">
+         Volver
+    </a>
+
+    <table class="table table-striped shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Grupo</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.nombre_grupo</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

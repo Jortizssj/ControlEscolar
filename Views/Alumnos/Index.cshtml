@@ -35,14 +35,34 @@
                             Editar
                         </a>
 
-                        <a asp-action="Delete" asp-route-id="@item.id_alumno"
-                           class="btn btn-danger btn-sm">
+                        <button onclick="eliminarAlumno(@item.id_alumno)" class="btn btn-danger btn-sm">
                             Eliminar
-                        </a>
+                        </button>
                     </td>
                 </tr>
             }
         </tbody>
     </table>
-
 </div>
+<script>
+    function eliminarAlumno(id) {
+        if (!confirm("¿Seguro que deseas eliminar este alumno?")) return;
+
+        fetch('/Alumnos/DeleteAjax', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ id: id })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Alumno eliminado");
+                location.reload();
+            } else {
+                alert("Error: " + (data.error || "No se pudo eliminar"));
+            }
+        });
+    }
+</script>
