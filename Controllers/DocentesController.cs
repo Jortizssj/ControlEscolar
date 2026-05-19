@@ -192,5 +192,40 @@ namespace ControlEscolar.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public JsonResult BuscarAjax(string texto)
+        {
+            List<Docente> lista = new List<Docente>();
+            string cs = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(cs))
+            {
+                conn.Open();
+
+                string query = @"SELECT * FROM Docentes
+                         WHERE nombre LIKE @texto
+                         OR apellido_paterno LIKE @texto
+                         OR email LIKE @texto";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@texto", "%" + texto + "%");
+
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    lista.Add(new Docente
+                    {
+                        id_docente = Convert.ToInt32(reader["id_docente"]),
+                        nombre = reader["nombre"].ToString(),
+                        apellido_paterno = reader["apellido_paterno"].ToString(),
+                        email = reader["email"] == DBNull.Value ? "" : reader["email"].ToString()
+                    });
+                }
+            }
+
+            return Json(lista);
+        }
     }
 }

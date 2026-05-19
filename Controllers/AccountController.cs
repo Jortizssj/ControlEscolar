@@ -21,6 +21,7 @@ namespace ControlEscolar.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();
+
             return RedirectToAction("Login");
         }
 
@@ -32,42 +33,84 @@ namespace ControlEscolar.Controllers
                 return View(model);
             }
 
-            string connectionString = _configuration.GetConnectionString("DefaultConnection");
+            string connectionString =
+                _configuration.GetConnectionString("DefaultConnection");
 
-            using (MySqlConnection conn = new MySqlConnection(connectionString))
+            using (MySqlConnection conn =
+                new MySqlConnection(connectionString))
             {
                 conn.Open();
 
-                string query = @"SELECT u.id_usuario, r.nombre_rol, u.id_persona_fk
-                                 FROM Usuarios u
-                                 INNER JOIN Roles r ON u.id_rol_fk = r.id_rol
-                                 WHERE u.username = @username AND u.password = @password";
+                string query = @"
+                    SELECT
+                        u.id_usuario,
+                        u.password,
+                        u.id_persona_fk,
+                        r.nombre_rol
+                    FROM Usuarios u
+                    INNER JOIN Roles r
+                        ON u.id_rol_fk = r.id_rol
+                    WHERE u.username = @username";
 
                 MySqlCommand cmd = new MySqlCommand(query, conn);
+
                 cmd.Parameters.AddWithValue("@username", model.Username);
-                cmd.Parameters.AddWithValue("@password", model.Password);
 
                 MySqlDataReader reader = cmd.ExecuteReader();
 
                 if (reader.Read())
                 {
-                    string rol = reader["nombre_rol"].ToString();
+                    string hashGuardado =
+                        reader["password"].ToString();
 
-                    HttpContext.Session.SetString("Rol", rol);
-                    HttpContext.Session.SetString("IdPersona", reader["id_persona_fk"].ToString());
+                    bool passwordCorrecto =
+                        BCrypt.Net.BCrypt.Verify(
+                            model.Password,
+                            hashGuardado
+                        );
 
-                    if (rol == "Administrador")
-                        return RedirectToAction("Index", "Admin");
+                    if (passwordCorrecto)
+                    {
+                        string rol =
+                            reader["nombre_rol"].ToString();
 
-                    if (rol == "Docente")
-                        return RedirectToAction("Index", "Docente");
+                        HttpContext.Session.SetString(
+                            "Rol",
+                            rol
+                        );
 
-                    if (rol == "Alumno")
-                        return RedirectToAction("Index", "Alumno");
+                        HttpContext.Session.SetString(
+                            "IdPersona",
+                            reader["id_persona_fk"].ToString()
+                        );
+
+
+                        if (rol == "Administrador")
+                            return RedirectToAction(
+                                "Index",
+                                "Admin"
+                            );
+
+                        if (rol == "Docente")
+                            return RedirectToAction(
+                                "Index",
+                                "Docente"
+                            );
+
+                        if (rol == "Alumno")
+                            return RedirectToAction(
+                                "Index",
+                                "Alumno"
+                            );
+                    }
                 }
             }
 
-            ModelState.AddModelError("", "Usuario o contraseña incorrectos");
+            ModelState.AddModelError(
+                "",
+                "Usuario o contraseña incorrectos"
+            );
+
             return View(model);
         }
     }

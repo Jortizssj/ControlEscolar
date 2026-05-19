@@ -15,6 +15,7 @@
     </a>
 
     <table class="table table-bordered table-striped shadow">
+        <input type="text" id="buscarMateria" class="form-control mb-3" placeholder="Buscar materia..." />
         <thead class="table-dark">
             <tr>
                 <th>Nombre</th>
@@ -23,7 +24,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="tablaMaterias">
             @foreach (var item in Model)
             {
                 <tr>
@@ -46,3 +47,27 @@
     </table>
 
 </div>
+<script>
+    document.getElementById("buscarMateria").addEventListener("keyup", function () {
+        let texto = this.value;
+
+        fetch('/Materias/BuscarAjax?texto=' + encodeURIComponent(texto))
+            .then(r => r.json())
+            .then(data => {
+                let tabla = document.getElementById("tablaMaterias");
+                tabla.innerHTML = "";
+
+                data.forEach(item => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${item.nombre_materia}</td>
+                            <td>${item.creditos}</td>
+                            <td>
+                                <a href="/Materias/Edit/${item.id_materia}" class="btn btn-warning btn-sm">Editar</a>
+                                <button onclick="eliminarMateria(${item.id_materia}, this)" class="btn btn-danger btn-sm">Eliminar</button>
+                            </td>
+                        </tr>`;
+                });
+            });
+    });
+</script>

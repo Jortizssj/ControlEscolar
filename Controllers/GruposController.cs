@@ -242,5 +242,49 @@ namespace ControlEscolar.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public JsonResult BuscarAjax(string texto)
+        {
+            var lista = new List<object>();
+            string cs = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(cs))
+            {
+                conn.Open();
+
+                string query = @"SELECT g.id_grupo, g.nombre_grupo,
+                                m.nombre_materia,
+                                d.nombre AS docente,
+                                c.nombre_ciclo
+                         FROM Grupos g
+                         INNER JOIN Materias m ON g.id_materia_fk = m.id_materia
+                         INNER JOIN Docentes d ON g.id_docente_fk = d.id_docente
+                         INNER JOIN Ciclos_Escolares c ON g.id_ciclo_fk = c.id_ciclo
+                         WHERE g.nombre_grupo LIKE @texto
+                         OR m.nombre_materia LIKE @texto
+                         OR d.nombre LIKE @texto
+                         OR c.nombre_ciclo LIKE @texto";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@texto", "%" + texto + "%");
+
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    lista.Add(new
+                    {
+                        id_grupo = Convert.ToInt32(reader["id_grupo"]),
+                        nombre_grupo = reader["nombre_grupo"].ToString(),
+                        nombre_materia = reader["nombre_materia"].ToString(),
+                        docente = reader["docente"].ToString(),
+                        nombre_ciclo = reader["nombre_ciclo"].ToString()
+                    });
+                }
+            }
+
+            return Json(lista);
+        }
     }
 }

@@ -15,6 +15,7 @@
     </a>
 
     <table class="table table-bordered table-striped shadow">
+        <input type="text" id="buscarAlumno" class="form-control mb-3" placeholder="Buscar alumno por nombre, apellido o email..." />
         <thead class="table-dark">
             <tr>
                 <th>Nombre</th>
@@ -23,19 +24,18 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="tablaAlumnos">
             @foreach (var item in Model)
             {
                 <tr>
                     <td>@item.nombre @item.apellido_paterno</td>
                     <td>@item.email</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.id_alumno"
-                           class="btn btn-warning btn-sm">
+                        <a asp-action="Edit" asp-route-id="@item.id_alumno" class="btn btn-warning btn-sm">
                             Editar
                         </a>
 
-                        <button onclick="eliminarAlumno(@item.id_alumno)" class="btn btn-danger btn-sm">
+                        <button onclick="eliminarAlumno(@item.id_alumno, this)" class="btn btn-danger btn-sm">
                             Eliminar
                         </button>
                     </td>
@@ -45,7 +45,7 @@
     </table>
 </div>
 <script>
-    function eliminarAlumno(id) {
+    function eliminarAlumno(id, boton) {
         if (!confirm("¿Seguro que deseas eliminar este alumno?")) return;
 
         fetch('/Alumnos/DeleteAjax', {
@@ -58,11 +58,45 @@
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                alert("Alumno eliminado");
-                location.reload();
+                let fila = boton.closest("tr");
+                fila.remove();
             } else {
                 alert("Error: " + (data.error || "No se pudo eliminar"));
             }
+        })
+        .catch(error => {
+            console.error(error);
+            alert("Error de conexión");
         });
     }
+</script>
+<script>
+    document.getElementById("buscarAlumno").addEventListener("keyup", function () {
+        let texto = this.value;
+
+        fetch('/Alumnos/BuscarAjax?texto=' + encodeURIComponent(texto))
+            .then(response => response.json())
+            .then(data => {
+                let tabla = document.getElementById("tablaAlumnos");
+                tabla.innerHTML = "";
+
+                data.forEach(item => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${item.nombre} ${item.apellido_paterno}</td>
+                            <td>${item.email ?? ""}</td>
+                            <td>
+                                <a href="/Alumnos/Edit/${item.id_alumno}" class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <button onclick="eliminarAlumno(${item.id_alumno}, this)" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            });
+    });
 </script>

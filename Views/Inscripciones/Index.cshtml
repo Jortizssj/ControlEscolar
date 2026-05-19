@@ -15,6 +15,7 @@
     </a>
 
     <table class="table table-bordered table-striped shadow">
+        <input type="text" id="buscarInscripcion" class="form-control mb-3" placeholder="Buscar inscripción..." />
         <thead class="table-dark">
             <tr>
                 <th>Alumno</th>
@@ -24,7 +25,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="tablaInscripciones">
             @foreach (var item in Model)
             {
                 <tr>
@@ -43,3 +44,29 @@
     </table>
 
 </div>
+<script>
+    document.getElementById("buscarInscripcion").addEventListener("keyup", function () {
+        let texto = this.value;
+
+        fetch('/Inscripciones/BuscarAjax?texto=' + encodeURIComponent(texto))
+            .then(r => r.json())
+            .then(data => {
+                let tabla = document.getElementById("tablaInscripciones");
+                tabla.innerHTML = "";
+
+                data.forEach(item => {
+                    let fecha = new Date(item.fecha_inscripcion).toLocaleDateString();
+
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${item.nombre_alumno}</td>
+                            <td>${item.nombre_grupo}</td>
+                            <td>${fecha}</td>
+                            <td>
+                                <button onclick="eliminarInscripcion(${item.id_inscripcion}, this)" class="btn btn-danger btn-sm">Eliminar</button>
+                            </td>
+                        </tr>`;
+                });
+            });
+    });
+</script>

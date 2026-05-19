@@ -205,5 +205,46 @@ namespace ControlEscolar.Controllers
 
             return RedirectToAction("Index");
         }
+
+        [HttpGet]
+        public JsonResult BuscarAjax(string texto)
+        {
+            List<Inscripcion> lista = new List<Inscripcion>();
+            string cs = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(cs))
+            {
+                conn.Open();
+
+                string query = @"SELECT i.id_inscripcion,
+                                CONCAT(a.nombre, ' ', a.apellido_paterno) AS alumno,
+                                g.nombre_grupo AS grupo,
+                                i.fecha_inscripcion
+                         FROM Inscripciones i
+                         INNER JOIN Alumnos a ON i.id_alumno_fk = a.id_alumno
+                         INNER JOIN Grupos g ON i.id_grupo_fk = g.id_grupo
+                         WHERE a.nombre LIKE @texto
+                         OR a.apellido_paterno LIKE @texto
+                         OR g.nombre_grupo LIKE @texto";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@texto", "%" + texto + "%");
+
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    lista.Add(new Inscripcion
+                    {
+                        id_inscripcion = Convert.ToInt32(reader["id_inscripcion"]),
+                        nombre_alumno = reader["alumno"].ToString(),
+                        nombre_grupo = reader["grupo"].ToString(),
+                        fecha_inscripcion = Convert.ToDateTime(reader["fecha_inscripcion"])
+                    });
+                }
+            }
+
+            return Json(lista);
+        }
     }
 }

@@ -9,36 +9,43 @@
         <div class="mb-3">
             <label class="form-label">Nombre</label>
             <input asp-for="nombre" class="form-control" placeholder="Nombre" />
+            <span asp-validation-for="nombre" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Apellido Paterno</label>
             <input asp-for="apellido_paterno" class="form-control" placeholder="Apellido Paterno" />
+            <span asp-validation-for="apellido_paterno" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Apellido Materno</label>
             <input asp-for="apellido_materno" class="form-control" placeholder="Apellido Materno" />
+            <span asp-validation-for="apellido_materno" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Fecha de Nacimiento</label>
             <input asp-for="fecha_nacimiento" type="date" class="form-control" />
+            <span asp-validation-for="fecha_nacimiento" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Email</label>
             <input asp-for="email" class="form-control" placeholder="correo@ejemplo.com" />
+            <span asp-validation-for="email" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Dirección</label>
             <input asp-for="direccion" class="form-control" placeholder="Dirección" />
+            <span asp-validation-for="direccion" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Teléfono</label>
             <input asp-for="telefono" class="form-control" placeholder="Teléfono" />
+            <span asp-validation-for="telefono" class="text-danger"></span>
         </div>
 
         <div class="d-flex justify-content-between">
@@ -52,7 +59,7 @@
             </button>
 
         </div>
-
+        <div asp-validation-summary="All" class="text-danger"></div>
     </form>
 
 </div>

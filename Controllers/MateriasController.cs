@@ -172,5 +172,37 @@ namespace ControlEscolar.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        public JsonResult BuscarAjax(string texto)
+        {
+            List<Materia> lista = new List<Materia>();
+            string cs = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(cs))
+            {
+                conn.Open();
+
+                string query = @"SELECT * FROM Materias
+                         WHERE nombre_materia LIKE @texto
+                         OR creditos LIKE @texto";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@texto", "%" + texto + "%");
+
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    lista.Add(new Materia
+                    {
+                        id_materia = Convert.ToInt32(reader["id_materia"]),
+                        nombre_materia = reader["nombre_materia"].ToString(),
+                        creditos = Convert.ToInt32(reader["creditos"])
+                    });
+                }
+            }
+
+            return Json(lista);
+        }
     }
 }

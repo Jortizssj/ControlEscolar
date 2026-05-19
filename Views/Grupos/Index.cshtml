@@ -10,6 +10,7 @@
     <a asp-action="Create" class="btn btn-success mb-3">+ Nuevo</a>
 
     <table class="table table-bordered table-striped shadow">
+        <input type="text" id="buscarGrupo" class="form-control mb-3" placeholder="Buscar grupo, materia, docente o ciclo..." />
         <thead class="table-dark">
             <tr>
                 <th>Grupo</th>
@@ -20,7 +21,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="tablaGrupos">
             @foreach (var item in Model)
             {
                 <tr>
@@ -38,3 +39,29 @@
     </table>
 
 </div>
+<script>
+    document.getElementById("buscarGrupo").addEventListener("keyup", function () {
+        let texto = this.value;
+
+        fetch('/Grupos/BuscarAjax?texto=' + encodeURIComponent(texto))
+            .then(r => r.json())
+            .then(data => {
+                let tabla = document.getElementById("tablaGrupos");
+                tabla.innerHTML = "";
+
+                data.forEach(item => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${item.nombre_grupo}</td>
+                            <td>${item.nombre_materia}</td>
+                            <td>${item.docente}</td>
+                            <td>${item.nombre_ciclo}</td>
+                            <td>
+                                <a href="/Grupos/Edit/${item.id_grupo}" class="btn btn-warning btn-sm">Editar</a>
+                                <button onclick="eliminarGrupo(${item.id_grupo}, this)" class="btn btn-danger btn-sm">Eliminar</button>
+                            </td>
+                        </tr>`;
+                });
+            });
+    });
+</script>

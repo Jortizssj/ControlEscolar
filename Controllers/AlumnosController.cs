@@ -64,29 +64,43 @@ namespace ControlEscolar.Controllers
         [HttpPost]
         public IActionResult Create(Alumno alumno)
         {
-            string connectionString = _configuration.GetConnectionString("DefaultConnection");
+            if (!EsAdmin())
+                return RedirectToAction("Login", "Account");
 
-            using (MySqlConnection conn = new MySqlConnection(connectionString))
+            if (!ModelState.IsValid)
+                return View(alumno);
+
+            try
             {
-                conn.Open();
+                string connectionString = _configuration.GetConnectionString("DefaultConnection");
 
-                string query = @"INSERT INTO Alumnos 
-                        (nombre, apellido_paterno, apellido_materno, email)
-                        VALUES (@nombre, @ap, @am, @email)";
+                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                {
+                    conn.Open();
 
-                MySqlCommand cmd = new MySqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@nombre", alumno.nombre);
-                cmd.Parameters.AddWithValue("@ap", alumno.apellido_paterno);
-                cmd.Parameters.AddWithValue("@am", alumno.apellido_materno);
-                cmd.Parameters.AddWithValue("@fecha", alumno.fecha_nacimiento);
-                cmd.Parameters.AddWithValue("@email", alumno.email);
-                cmd.Parameters.AddWithValue("@direccion", alumno.direccion);
-                cmd.Parameters.AddWithValue("@telefono", alumno.telefono);
+                    string query = @"INSERT INTO Alumnos 
+                            (nombre, apellido_paterno, apellido_materno, fecha_nacimiento, email, direccion, telefono)
+                            VALUES (@nombre, @ap, @am, @fecha, @email, @direccion, @telefono)";
 
-                cmd.ExecuteNonQuery();
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@nombre", alumno.nombre);
+                    cmd.Parameters.AddWithValue("@ap", alumno.apellido_paterno);
+                    cmd.Parameters.AddWithValue("@am", alumno.apellido_materno);
+                    cmd.Parameters.AddWithValue("@fecha", alumno.fecha_nacimiento);
+                    cmd.Parameters.AddWithValue("@email", alumno.email);
+                    cmd.Parameters.AddWithValue("@direccion", alumno.direccion ?? "");
+                    cmd.Parameters.AddWithValue("@telefono", alumno.telefono ?? "");
+
+                    cmd.ExecuteNonQuery();
+                }
+
+                return RedirectToAction("Index");
             }
-
-            return RedirectToAction("Index");
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "Ocurrió un error al guardar: " + ex.Message);
+                return View(alumno);
+            }
         }
 
         public IActionResult Delete(int id)
@@ -143,75 +157,53 @@ namespace ControlEscolar.Controllers
             return RedirectToAction("Index");
         }
 
-        public IActionResult Edit(int id)
-        {
-            if (!EsAdmin())
-                return RedirectToAction("Login", "Account");
-
-            Alumno alumno = new Alumno();
-            string connectionString = _configuration.GetConnectionString("DefaultConnection");
-
-            using (MySqlConnection conn = new MySqlConnection(connectionString))
-            {
-                conn.Open();
-
-                string query = "SELECT * FROM Alumnos WHERE id_alumno = @id";
-
-                MySqlCommand cmd = new MySqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@id", id);
-
-                MySqlDataReader reader = cmd.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    alumno.id_alumno = Convert.ToInt32(reader["id_alumno"]);
-                    alumno.nombre = reader["nombre"].ToString();
-                    alumno.apellido_paterno = reader["apellido_paterno"].ToString();
-                    alumno.apellido_materno = reader["apellido_materno"].ToString();
-                    alumno.email = reader["email"].ToString();
-                    alumno.direccion = reader["direccion"].ToString();
-                    alumno.telefono = reader["telefono"].ToString();
-                }
-            }
-
-            return View(alumno);
-        }
-
         [HttpPost]
         public IActionResult Edit(Alumno alumno)
         {
             if (!EsAdmin())
                 return RedirectToAction("Login", "Account");
 
-            string connectionString = _configuration.GetConnectionString("DefaultConnection");
+            if (!ModelState.IsValid)
+                return View(alumno);
 
-            using (MySqlConnection conn = new MySqlConnection(connectionString))
+            try
             {
-                conn.Open();
+                string connectionString = _configuration.GetConnectionString("DefaultConnection");
 
-                string query = @"UPDATE Alumnos SET
-                        nombre = @nombre,
-                        apellido_paterno = @ap,
-                        apellido_materno = @am,
-                        email = @email,
-                        direccion = @direccion,
-                        telefono = @telefono
-                        WHERE id_alumno = @id";
+                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                {
+                    conn.Open();
 
-                MySqlCommand cmd = new MySqlCommand(query, conn);
+                    string query = @"UPDATE Alumnos SET
+                            nombre = @nombre,
+                            apellido_paterno = @ap,
+                            apellido_materno = @am,
+                            fecha_nacimiento = @fecha,
+                            email = @email,
+                            direccion = @direccion,
+                            telefono = @telefono
+                            WHERE id_alumno = @id";
 
-                cmd.Parameters.AddWithValue("@id", alumno.id_alumno);
-                cmd.Parameters.AddWithValue("@nombre", alumno.nombre);
-                cmd.Parameters.AddWithValue("@ap", alumno.apellido_paterno);
-                cmd.Parameters.AddWithValue("@am", alumno.apellido_materno);
-                cmd.Parameters.AddWithValue("@email", alumno.email);
-                cmd.Parameters.AddWithValue("@direccion", alumno.direccion);
-                cmd.Parameters.AddWithValue("@telefono", alumno.telefono);
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@id", alumno.id_alumno);
+                    cmd.Parameters.AddWithValue("@nombre", alumno.nombre);
+                    cmd.Parameters.AddWithValue("@ap", alumno.apellido_paterno);
+                    cmd.Parameters.AddWithValue("@am", alumno.apellido_materno);
+                    cmd.Parameters.AddWithValue("@fecha", alumno.fecha_nacimiento);
+                    cmd.Parameters.AddWithValue("@email", alumno.email);
+                    cmd.Parameters.AddWithValue("@direccion", alumno.direccion ?? "");
+                    cmd.Parameters.AddWithValue("@telefono", alumno.telefono ?? "");
 
-                cmd.ExecuteNonQuery();
+                    cmd.ExecuteNonQuery();
+                }
+
+                return RedirectToAction("Index");
             }
-
-            return RedirectToAction("Index");
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "Ocurrió un error al actualizar: " + ex.Message);
+                return View(alumno);
+            }
         }
 
         [HttpPost]
@@ -241,6 +233,41 @@ namespace ControlEscolar.Controllers
             {
                 return Json(new { success = false, error = ex.Message });
             }
+        }
+
+        [HttpGet]
+        public JsonResult BuscarAjax(string texto)
+        {
+            List<Alumno> lista = new List<Alumno>();
+            string cs = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(cs))
+            {
+                conn.Open();
+
+                string query = @"SELECT * FROM Alumnos
+                         WHERE nombre LIKE @texto
+                         OR apellido_paterno LIKE @texto
+                         OR email LIKE @texto";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@texto", "%" + texto + "%");
+
+                MySqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    lista.Add(new Alumno
+                    {
+                        id_alumno = Convert.ToInt32(reader["id_alumno"]),
+                        nombre = reader["nombre"].ToString(),
+                        apellido_paterno = reader["apellido_paterno"].ToString(),
+                        email = reader["email"] == DBNull.Value ? "" : reader["email"].ToString()
+                    });
+                }
+            }
+
+            return Json(lista);
         }
     }
 }
