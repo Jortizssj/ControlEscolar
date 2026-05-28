@@ -157,6 +157,52 @@ namespace ControlEscolar.Controllers
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            if (!EsAdmin())
+                return RedirectToAction("Login", "Account");
+
+            Alumno alumno = new Alumno();
+            string connectionString = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(connectionString))
+            {
+                conn.Open();
+
+                string query = "SELECT * FROM Alumnos WHERE id_alumno = @id";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@id", id);
+
+                MySqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    alumno.id_alumno = Convert.ToInt32(reader["id_alumno"]);
+                    alumno.nombre = reader["nombre"].ToString();
+                    alumno.apellido_paterno = reader["apellido_paterno"].ToString();
+                    alumno.apellido_materno = reader["apellido_materno"].ToString();
+
+                    if (reader["fecha_nacimiento"] != DBNull.Value)
+                    {
+                        alumno.fecha_nacimiento = Convert.ToDateTime(reader["fecha_nacimiento"]);
+                    }
+
+                    alumno.email = reader["email"].ToString();
+                    alumno.direccion = reader["direccion"].ToString();
+                    alumno.telefono = reader["telefono"].ToString();
+                }
+                else
+                {
+                    // Si por alguna razón el alumno no existe, lo regresamos a la lista
+                    return RedirectToAction("Index");
+                }
+            }
+
+            return View(alumno);
+        }
+
         [HttpPost]
         public IActionResult Edit(Alumno alumno)
         {
