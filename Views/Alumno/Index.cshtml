@@ -1,25 +1,243 @@
-﻿<div class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
+﻿@{
+    ViewData["Title"] = "Panel de Alumno";
+}
 
-    <div class="card shadow p-5 text-center" style="width: 400px; border-radius: 15px;">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        <h2 class="mb-4">Bienvenido Alumno</h2>
+<style>
+    .fullscreen-dashboard {
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1030;
+        background-color: #f4f7f6;
+    }
 
-        <div class="d-grid gap-3">
+    .sidebar {
+        width: 280px;
+        min-width: 280px;
+        background-color: #1e1e2f;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+    }
 
-            <a asp-action="MisInscripciones" class="btn btn-primary">
-                 Mis Inscripciones
-            </a>
+    .sidebar-brand {
+        padding: 24px 20px;
+        background-color: #171724;
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
 
-            <a asp-action="MisCalificaciones" class="btn btn-success">
-                 Mis Calificaciones
-            </a>
+    .sidebar-section-title {
+        padding: 20px 20px 10px 20px;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.4);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
 
-            <hr />
+    .nav-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+        overflow-y: auto;
+    }
 
-            <a asp-controller="Account" asp-action="Logout" class="btn btn-danger">
-                 Cerrar Sesión
-            </a>
+    .nav-item-link {
+        display: flex;
+        align-items: center;
+        padding: 14px 20px;
+        color: #a9a9b5;
+        text-decoration: none;
+        border-left: 4px solid transparent;
+        transition: all 0.2s ease;
+        font-weight: 400;
+    }
 
+        .nav-item-link i {
+            font-size: 1.25rem;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item-link:hover {
+            background-color: #27293d;
+            color: #ffffff;
+            border-left-color: #4a90e2;
+        }
+
+    .btn-logout {
+        background: #2d2d44;
+        color: #ff6b6b !important;
+        text-align: center;
+        padding: 16px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+        .btn-logout:hover {
+            background: #ff4d4d;
+            color: white !important;
+        }
+
+    .main-workspace {
+        flex-grow: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+        overflow-y: auto;
+    }
+
+    .top-navbar {
+        background-color: #ffffff;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .workspace-body {
+        padding: 40px;
+        flex-grow: 1;
+    }
+
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+        margin-top: 20px;
+    }
+
+    .action-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        text-decoration: none;
+        color: #334155;
+        display: flex;
+        align-items: start;
+        gap: 16px;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+</style>
+
+<div class="fullscreen-dashboard">
+
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
+            <span>ControlEscolar</span>
+        </div>
+
+        <div class="sidebar-section-title">Mi Portal</div>
+
+        <ul class="nav-menu">
+            <li>
+                <a asp-action="MisInscripciones" class="nav-item-link">
+                    <i class="bi bi-card-checklist"></i> Mis Inscripciones
+                </a>
+            </li>
+            <li>
+                <a asp-action="MisCalificaciones" class="nav-item-link">
+                    <i class="bi bi-journal-check"></i> Mis Calificaciones
+                </a>
+            </li>
+        </ul>
+
+        <a asp-controller="Account" asp-action="Logout" class="btn-logout">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Cerrar Sesión</span>
+        </a>
+    </div>
+
+    <div class="main-workspace">
+
+        <!-- Barra Superior -->
+        <div class="top-navbar">
+            <div>
+                <h4 class="fw-bold m-0 text-dark">Bienvenido Alumno</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-secondary small fw-medium">Estudiante</span>
+                <div class="bg-light p-2 rounded-circle border d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-person-video3 text-secondary"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cuerpo Principal del Dashboard -->
+        <div class="workspace-body">
+            <div class="mb-4">
+                <h5 class="fw-bold text-secondary m-0">Mis Accesos Directos</h5>
+                <p class="text-muted small mt-1">Selecciona una de las opciones para consultar tu información académica.</p>
+            </div>
+
+            <div class="action-grid">
+
+                <a asp-action="MisInscripciones" class="action-card">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-card-checklist"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Mis Inscripciones</h6>
+                        <p class="text-muted small m-0">Consulta las materias, horarios y grupos en los que estás inscrito actualmente.</p>
+                    </div>
+                </a>
+
+                <a asp-action="MisCalificaciones" class="action-card">
+                    <div class="icon-box bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Mis Calificaciones</h6>
+                        <p class="text-muted small m-0">Revisa tu historial académico, evaluaciones y el progreso de tus materias.</p>
+                    </div>
+                </a>
+
+            </div>
         </div>
 
     </div>

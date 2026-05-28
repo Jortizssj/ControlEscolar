@@ -3,38 +3,125 @@
     ViewData["Title"] = "Login";
 }
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
+<!-- Importamos Google Fonts y Bootstrap Icons para darle un toque moderno -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-    <div class="card shadow p-4" style="width: 350px;">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+    }
 
-        <h3 class="text-center mb-4">Iniciar Sesión</h3>
+    .login-container {
+        height: 85vh;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15) !important;
+        }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px 12px 40px;
+        border: 1px solid #e0e0e0;
+        background-color: rgba(255, 255, 255, 0.6);
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            background-color: #fff;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+        }
+
+    .input-group-custom {
+        position: relative;
+    }
+
+        .input-group-custom i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0a0a0;
+            z-index: 10;
+            transition: color 0.3s ease;
+        }
+
+    .form-control:focus + i {
+        color: #4a90e2;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #357abd 0%, #296296 100%);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+        }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center login-container">
+
+    <div class="card glass-card shadow p-5" style="width: 400px;">
+
+        <div class="text-center mb-4">
+            <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                <i class="bi bi-shield-lock-fill fs-3"></i>
+            </div>
+            <h3 class="fw-bold text-dark m-0">Iniciar Sesión</h3>
+            <p class="text-muted small mt-1">Ingresa tus credenciales de acceso</p>
+        </div>
 
         <form asp-action="Login" method="post">
 
             <div class="mb-3">
-                <label class="form-label">Usuario</label>
-                <input asp-for="Username" class="form-control" placeholder="Ingresa tu usuario" />
-                <span asp-validation-for="Username" class="text-danger"></span>
+                <label class="form-label fw-medium text-secondary small">Usuario</label>
+                <div class="input-group-custom">
+                    <input asp-for="Username" class="form-control" placeholder="Ingresa tu usuario" />
+                    <i class="bi bi-person"></i>
+                </div>
+                <span asp-validation-for="Username" class="text-danger small"></span>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Contraseña</label>
-                <input asp-for="Password" type="password" class="form-control" placeholder="Ingresa tu contraseña" />
-                <span asp-validation-for="Password" class="text-danger"></span>
+            <div class="mb-4">
+                <label class="form-label fw-medium text-secondary small">Contraseña</label>
+                <div class="input-group-custom">
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Ingresa tu contraseña" />
+                    <i class="bi bi-lock"></i>
+                </div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
             </div>
 
-            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <div asp-validation-summary="All" class="text-danger mb-3 small"></div>
 
-            <button type="submit" class="btn btn-primary w-100">
-                Ingresar
+            <button type="submit" class="btn btn-primary btn-gradient w-100 text-white">
+                Ingresar al Sistema
             </button>
 
         </form>
 
         @if (ViewBag.Error != null)
         {
-            <div class="alert alert-danger mt-3 text-center">
-                @ViewBag.Error
+            <div class="alert alert-danger mt-3 text-center small border-0 rounded-3">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @ViewBag.Error
             </div>
         }
 

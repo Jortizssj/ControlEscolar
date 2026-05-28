@@ -1,41 +1,305 @@
-﻿<div class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
+﻿@{
+    ViewData["Title"] = "Panel de Administrador";
+}
 
-    <div class="card shadow p-5 text-center" style="width: 400px; border-radius: 15px;">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-        <h2 class="mb-4">Bienvenido Administrador</h2>
+<style>
+    /* Forzamos que el contenedor ocupe todo el ancho y alto de la pantalla disponible */
+    .fullscreen-dashboard {
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1030; /* Se superpone limpiamente sobre layouts estándar */
+        background-color: #f4f7f6;
+    }
 
-        <div class="d-grid gap-3">
+    /* --- SIDEBAR IZQUIERDA COMPLETAMENTE VERTICAL --- */
+    .sidebar {
+        width: 280px;
+        min-width: 280px;
+        background-color: #1e1e2f;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+    }
 
-            <a asp-controller="Alumnos" asp-action="Index" class="btn btn-primary">
-                Gestionar Alumnos
-            </a>
+    .sidebar-brand {
+        padding: 24px 20px;
+        background-color: #171724;
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
 
-            <a asp-controller="Docentes" asp-action="Index" class="btn btn-success">
-                Gestionar Docentes
-            </a>
+    .sidebar-section-title {
+        padding: 20px 20px 10px 20px;
+        text-uppercase: uppercase;
+        color: rgba(255,255,255,0.4);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
 
-            <a asp-controller="Materias" asp-action="Index" class="btn btn-warning text-white">
-                Gestionar Materias
-            </a>
+    .nav-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+        overflow-y: auto;
+    }
 
-            <a asp-controller="Grupos" asp-action="Index" class="btn btn-info text-white">
-                Gestionar Grupos
-            </a>
+    .nav-item-link {
+        display: flex;
+        align-items: center;
+        padding: 14px 20px;
+        color: #a9a9b5;
+        text-decoration: none;
+        border-left: 4px solid transparent;
+        transition: all 0.2s ease;
+        font-weight: 400;
+    }
 
-            <a asp-controller="Inscripciones" asp-action="Index" class="btn btn-dark">
-                Gestionar Inscripciones
-            </a>
+        .nav-item-link i {
+            font-size: 1.25rem;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
 
-            <a asp-controller="Calificaciones" asp-action="Index" class="btn btn-primary">
-                 Gestionar Calificaciones
-            </a>
+        .nav-item-link:hover {
+            background-color: #27293d;
+            color: #ffffff;
+            border-left-color: #4a90e2;
+        }
 
-            <hr />
+    .btn-logout {
+        background: #2d2d44;
+        color: #ff6b6b !important;
+        text-align: center;
+        padding: 16px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
 
-            <a asp-controller="Account" asp-action="Logout" class="btn btn-danger">
-                Cerrar Sesión
-            </a>
+        .btn-logout:hover {
+            background: #ff4d4d;
+            color: white !important;
+        }
 
+    /* --- CONTENIDO PRINCIPAL COMPLETO --- */
+    .main-workspace {
+        flex-grow: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+        overflow-y: auto;
+    }
+
+    .top-navbar {
+        background-color: #ffffff;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .workspace-body {
+        padding: 40px;
+        flex-grow: 1;
+    }
+
+    /* Accesos rápidos en cuadrícula limpia */
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        margin-top: 20px;
+    }
+
+    .action-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        text-decoration: none;
+        color: #334155;
+        display: flex;
+        align-items: start;
+        gap: 16px;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+</style>
+
+<div class="fullscreen-dashboard">
+
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-mortarboard-fill text-primaryfs-4"></i>
+            <span>ControlEscolar</span>
+        </div>
+
+        <div class="sidebar-section-title">Navegación Principal</div>
+
+        <ul class="nav-menu">
+            <li>
+                <a asp-controller="Alumnos" asp-action="Index" class="nav-item-link">
+                    <i class="bi bi-people"></i> Alumnos
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Docentes" asp-action="Index" class="nav-item-link">
+                    <i class="bi bi-person-badge"></i> Docentes
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Materias" asp-action="Index" class="nav-item-link">
+                    <i class="bi bi-book"></i> Materias
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Grupos" asp-action="Index" class="nav-item-link">
+                    <i class="bi bi-collection"></i> Grupos
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Inscripciones" asp-action="Index" class="nav-item-link">
+                    <i class="bi bi-clipboard-check"></i> Inscripciones
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Calificaciones" asp-action="Index" class="nav-item-link">
+                    <i class="bi bi-journal-check"></i> Calificaciones
+                </a>
+            </li>
+        </ul>
+
+        <a asp-controller="Account" asp-action="Logout" class="btn-logout">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Cerrar Sesión</span>
+        </a>
+    </div>
+
+    <div class="main-workspace">
+
+        <div class="top-navbar">
+            <div>
+                <h4 class="fw-bold m-0 text-dark">Bienvenido Administrador</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-secondary small fw-medium">Sesión Activa</span>
+                <div class="bg-light p-2 rounded-circle border d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-person text-secondary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="workspace-body">
+            <div class="mb-4">
+                <h5 class="fw-bold text-secondary m-0">Accesos Directos a Módulos</h5>
+                <p class="text-muted small mt-1">Selecciona una de las siguientes opciones para realizar operaciones de gestión del sistema.</p>
+            </div>
+
+            <div class="action-grid">
+
+                <a asp-controller="Alumnos" asp-action="Index" class="action-card">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Gestionar Alumnos</h6>
+                        <p class="text-muted small m-0">Altas, consultas, modificaciones y bajas de estudiantes.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Docentes" asp-action="Index" class="action-card">
+                    <div class="icon-box bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Gestionar Docentes</h6>
+                        <p class="text-muted small m-0">Administración de la plantilla de profesores asignados.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Materias" asp-action="Index" class="action-card">
+                    <div class="icon-box bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-book"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Gestionar Materias</h6>
+                        <p class="text-muted small m-0">Configuración de asignaturas y planes de estudio.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Grupos" asp-action="Index" class="action-card">
+                    <div class="icon-box bg-info bg-opacity-10 text-info">
+                        <i class="bi bi-collection"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Gestionar Grupos</h6>
+                        <p class="text-muted small m-0">Organización y control de grupos.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Inscripciones" asp-action="Index" class="action-card">
+                    <div class="icon-box bg-dark bg-opacity-10 text-dark">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Gestionar Inscripciones</h6>
+                        <p class="text-muted small m-0">Registro y vinculación de alumnos a sus periodos escolares.</p>
+                    </div>
+                </a>
+
+                <a asp-controller="Calificaciones" asp-action="Index" class="action-card">
+                    <div class="icon-box bg-danger bg-opacity-10 text-danger">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 mb-1">Gestionar Calificaciones</h6>
+                        <p class="text-muted small m-0">Carga, revisión y actas de evaluación académica.</p>
+                    </div>
+                </a>
+
+            </div>
         </div>
 
     </div>
