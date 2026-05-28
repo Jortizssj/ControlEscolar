@@ -151,5 +151,44 @@ namespace ControlEscolar.Controllers
                 ViewBag.Grupos = grupos;
             }
         }
+        [HttpGet]
+        public JsonResult BuscarAjax(string texto)
+        {
+            var lista = new List<object>();
+            string cs = _configuration.GetConnectionString("DefaultConnection");
+
+            using (MySqlConnection conn = new MySqlConnection(cs))
+            {
+                conn.Open();
+                string query = @"SELECT 
+                            a.nombre AS nombre_alumno,
+                            g.nombre_grupo,
+                            c.calificacion,
+                            c.fecha_registro
+                         FROM Calificaciones c
+                         INNER JOIN Alumnos a ON c.id_alumno_fk = a.id_alumno
+                         INNER JOIN Grupos g ON c.id_grupo_fk = g.id_grupo
+                         WHERE a.nombre LIKE @texto
+                         OR g.nombre_grupo LIKE @texto";
+
+                MySqlCommand cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@texto", "%" + texto + "%");
+
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    lista.Add(new
+                    {
+                        nombre_alumno = reader["nombre_alumno"].ToString(),
+                        nombre_grupo = reader["nombre_grupo"].ToString(),
+                        calificacion = reader["calificacion"] != DBNull.Value ? Convert.ToDecimal(reader["calificacion"]) : 0,
+                        fecha_registro = reader["fecha_registro"] != DBNull.Value ? Convert.ToDateTime(reader["fecha_registro"]).ToString("yyyy-MM-ddT00:00:00") : null
+                    });
+                }
+            }
+
+            return Json(lista);
+        }
     }
 }
